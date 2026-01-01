@@ -35,6 +35,8 @@ import vueuseCore from './vueuse-core'
 import vueuseHead from './vueuse-head'
 import vuex from './vuex'
 
+import { nanostores } from './nanostores'
+
 export const builtinPresets = {
   '@solidjs/meta': solidMeta,
   '@solidjs/router': solidRouter,
@@ -43,6 +45,7 @@ export const builtinPresets = {
   '@vueuse/core': vueuseCore,
   '@vueuse/head': vueuseHead,
   'date-fns': dateFns,
+  'nanostores': nanostores,
   'pinia': pinia,
   'preact': preact,
   'quasar': quasar,

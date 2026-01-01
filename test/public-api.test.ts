@@ -21,6 +21,7 @@ it('public-api', async () => {
         "getString",
         "importAsRE",
         "installGlobalAutoImports",
+        "isTypeOnlyImport",
         "matchRE",
         "normalizeImports",
         "normalizeScanDirs",

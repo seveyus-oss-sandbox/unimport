@@ -55,3 +55,34 @@ export async function resolveBuiltinPresets(presets: (BuiltinPresetName | Preset
   }))
   return resolved.flat()
 }
+
+function importDisplayName(i: Import) {
+  const name = i.as || i.name
+  return name === 'default' ? `${i.from} (default)` : `${name} from ${i.from}`
+}
+
+export async function resolvePresetNames(presets: Preset[]): Promise<string[]> {
+  const names: string[] = []
+  for (const preset of presets) {
+    for (const i of await resolvePreset(preset))
+      names.push(importDisplayName(i))
+  }
+  return names.sort()
+}
+
+export class PresetRegistry {
+  private presets = new Map<string, Preset>()
+
+  register(name: string, preset: Preset) {
+    if (this.presets.has(name))
+      throw new Error(`[unimport] preset "${name}" is already registered`)
+    this.presets.set(name, preset)
+  }
+
+  async resolve(name: string): Promise<Import[]> {
+    const preset = this.presets.get(name)
+    if (!preset)
+      throw new Error(`[unimport] unknown preset "${name}"`)
+    return await resolvePreset(preset)
+  }
+}

@@ -55,3 +55,7 @@ export function resolverAddon(): Addon {
     },
   }
 }
+
+export function importNames(imports: Import[]) {
+  return imports.map(i => i.as || i.name).sort()
+}
