@@ -1,0 +1,22 @@
+{
+  "name": "playground",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "dev:presets": "USE_PRESETS=true vite",
+    "build": "vite build",
+    "build:presets": "USE_PRESETS=true vite build",
+    "typecheck": "vue-tsc --noEmit",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "vue": "catalog:playground"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "catalog:playground",
+    "typescript": "catalog:dev",
+    "vite": "catalog:playground",
+    "vite-plugin-inspect": "catalog:playground"
+  }
+}
