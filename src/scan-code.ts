@@ -3273,6 +3273,10 @@ export class PrependSourceMap {
   toUrl() {
     return `data:application/json;charset=utf-8;base64,${toBase64(this.toString())}`
   }
+
+  private toComment() {
+    return `//# sourceMappingURL=${this.toUrl()}`
+  }
 }
 
 export function generatePrependBoundarySourceMap(

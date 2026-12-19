@@ -31,6 +31,8 @@ import {
 } from './scan-code'
 import { dedupeImports, normalizeImports, stripFileExtension, toExports, toTypeDeclarationFile, toTypeReExports } from './utils'
 
+const _CASE_INSENSITIVE_MATCH = false
+
 const syncImportMapGetters = new WeakMap<UnimportContext, () => Map<string, Import> | undefined>()
 
 export function createUnimport(opts: Partial<UnimportOptions>): Unimport {
@@ -276,11 +278,25 @@ function createInternalContext(opts: Partial<UnimportOptions>) {
 function hasAnySubstring(str: string, list: string[] | undefined): boolean {
   if (!list || list.length === 0)
     return false
+  if (_CASE_INSENSITIVE_MATCH) {
+    const lower = str.toLowerCase()
+    return list.some(item => lower.includes(item.toLowerCase()))
+  }
   for (let i = 0; i < list.length; i++) {
     if (str.includes(list[i]))
       return true
   }
   return false
+}
+
+function hasAllSubstrings(str: string, list: string[] | undefined): boolean {
+  if (!list || list.length === 0)
+    return true
+  for (let i = 0; i < list.length; i++) {
+    if (!str.includes(list[i]))
+      return false
+  }
+  return true
 }
 
 function createUnchangedResult(original: string, s?: MagicString): ImportInjectionResult {

@@ -169,3 +169,21 @@ describe('preset', () => {
     expect(solidMeta).toContainEqual({ as: 'Meta', from: '@solidjs/meta', name: 'Meta' })
   })
 })
+
+it('resolves a builtin preset defined as a function', async () => {
+  const { resolveBuiltinPresets } = await import('../src/preset')
+  const imports = await resolveBuiltinPresets(['nanostores' as any])
+  expect(imports.map(i => i.name)).toContain('atom')
+})
+
+it('loads a preset file by name', async () => {
+  const { loadPresetFile } = await import('../src/node/extract-package')
+  const imports = await loadPresetFile('node-fs')
+  expect(imports.map(i => i.from)).toContain('node:fs/promises')
+})
+
+it('tells type-only imports apart', async () => {
+  const { isTypeOnlyImport } = await import('../src/utils')
+  expect(isTypeOnlyImport({ name: 'Ref', from: 'vue', type: true })).toBe(true)
+  expect(isTypeOnlyImport({ name: 'ref', from: 'vue' })).toBe(false)
+})
