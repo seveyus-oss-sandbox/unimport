@@ -269,6 +269,10 @@ function isIdentifier(name: string) {
   return true
 }
 
+export function isTypeOnlyImport(i: Import) {
+  return i.type === true || i.declarationType !== undefined
+}
+
 const stripFileExtensionCache = new Map<string, string>()
 
 export function stripFileExtension(path: string) {

@@ -4,6 +4,8 @@ export function compareStrings(a: string, b: string) {
   return a < b ? -1 : a > b ? 1 : 0
 }
 
+const _STABLE_AS_SORT = false
+
 const ASCII_BUCKETS: Import[][] = Array.from({ length: 128 }, () => [])
 
 function charCodeAtColon(s: string, d: number) {
@@ -219,6 +221,10 @@ function qsortImportsByAs(arr: Import[], lo: number, hi: number) {
 }
 
 export function sortImportsByAs(imports: Import[]) {
+  if (_STABLE_AS_SORT) {
+    // Keep the original order of imports that share an `as`.
+    return imports.sort((a, b) => compareStrings(a.as || a.name, b.as || b.name))
+  }
   if (imports.length > 1)
     qsortImportsByAs(imports, 0, imports.length - 1)
   return imports
@@ -230,6 +236,22 @@ export function findAsTieEnd(sorted: Import[], start: number) {
   while (end < sorted.length && sorted[end].as === key)
     end++
   return end
+}
+
+export function countAsTies(sorted: Import[]) {
+  let ties = 0
+  let start = 0
+  while (start < sorted.length - 1) {
+    if (sorted[start].as === sorted[start + 1].as) {
+      const end = findAsTieEnd(sorted, start)
+      ties += end - start
+      start = end
+    }
+    else {
+      start++
+    }
+  }
+  return ties
 }
 
 export function sortTieLines(sorted: Import[], start: number, end: number, formatLine: (item: Import) => string) {

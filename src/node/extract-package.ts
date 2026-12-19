@@ -74,3 +74,9 @@ function isWritable(filename: string): boolean {
     return false
   }
 }
+
+/** Loads one of the presets shipped as files under `./presets/`, by name. */
+export async function loadPresetFile(name: string): Promise<Import[]> {
+  const mod = await import(`./presets/${name}.ts`)
+  return mod.default()
+}
